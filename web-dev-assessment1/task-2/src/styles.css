@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Teko:wght@400;500;600&display=swap');
+
+:root { font-family: 'Lato', Arial, sans-serif; color: #111; background: #d3d3d3; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+button { cursor: pointer; font: inherit; color: #111; background: #d3d3d3; border: 1px solid #666; border-radius: 7px; }
+.topbar { background:#efeff1 ; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 20px; border-bottom: 4px solid #777; }
+.brand { font: 500 2.5rem/1 'Teko', sans-serif; color: #111; text-decoration: none; }
+.topbar nav { display: flex; gap: 24px; }
+.topbar nav a { color: #111; text-decoration: none; font-size: .85rem; }
+.topbar button { padding: 8px 12px; font-family: 'Teko', sans-serif; font-size: 1.25rem; }
+.movie-grid { width: min(100% - 32px, 480px); margin: 24px auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+.movie-card { background: #fff; border: 1px solid #888; box-shadow: 5px 5px 0 #777; display: flex; flex-direction: column; min-width: 0; overflow: hidden; }
+.movie-card img { width: 100%; height: 210px; display: block;  object-position: center; background: #fff; }
+.movie-details { padding: 10px; display: flex; flex: 1; flex-direction: column; gap: 10px; }
+.movie-details p { margin: 0; flex: 1; font-size: .86rem; line-height: 1.35; }
+.movie-details button { width: 100%; padding: 8px 10px; font: 500 1.4rem/1 'Teko', sans-serif; }
+/* Desktop: featured card, two portrait cards, three side-by-side image/text cards. */
+@media (min-width: 1024px) {
+  .movie-0 { grid-column: 1 / -1; }
+  .movie-0 img { height: 190px; }
+  .movie-0 .movie-details { flex-direction: row; align-items: end; }
+  .movie-0 .movie-details button { width: 34%; min-height: 75px; flex-shrink: 0; }
+  .movie-1 img, .movie-2 img { height: 220px; }
+  .movie-3, .movie-4, .movie-5 { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr; }
+  .movie-3 img, .movie-4 img, .movie-5 img { height: 220px; align-self: center; }
+}
+
+@media (min-width: 720px) and (max-width: 1023px) {
+  .movie-grid { width: min(100% - 48px, 780px); gap: 24px; }
+  .movie-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: contain;
+}
+  .movie-details { min-height: 250px; }
+}
+
+@media (max-width: 719px) {
+  .topbar { padding: 10px 16px; }
+  .brand { font-size: 2rem; }
+  .topbar nav { display: none; }
+  .movie-grid { width: min(100% - 24px, 440px); display: flex; flex-direction: column; margin: 18px auto; gap: 18px; }
+  .movie-card img { height: 260px; }
+  .movie-details { padding: 12px; }
+}
+/* Yellow background for watch.it logo */
+.brand {
+  background-color: #ffeb3b;
+  color: #111;
+  padding: 8px 12px;
+  border-radius: 4px;
+}
+/* Yellow WATCH NOW buttons */
+.movie-details button {
+  background-color: #ffeb3b;
+  color: #111;
+  border: 1px solid #111;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+/* Button colour when hovering */
+.movie-details button:hover {
+  background-color: #fdd835;
+}
+.movie-card {
+  width: 100%;
+  overflow: hidden;
+}
+
+.movie-card p {
+  width: 100%;
+  max-width: none;
+  text-align: left;
+  line-height: 1.5;
+}
+
+.movie-details {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 20px;
+}
+
+.movie-details p {
+  width: 100%;
+  max-width: none;
+  margin: 10px 0;
+  text-align: left;
+}
+.movie-card img {
+  width: 100% !important;
+  height: auto !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  aspect-ratio: auto !important;
+}
+@media (max-width: 600px) {
+  .movie-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    width: 100%;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .movie-card {
+    width: 100%;
+    max-width: none;
+    box-sizing: border-box;
+  }
+
+  .movie-card p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+}
